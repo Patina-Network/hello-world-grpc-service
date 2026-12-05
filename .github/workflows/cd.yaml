@@ -37,6 +37,7 @@ jobs:
       - name: Setup Pipeline
         uses: tahminator/pipeline/actions/setup@52eb2a0451daba94989db6a6fa232e689144aa50 # 1.0.96
         with:
+          GITHUB_SCRIPTS_DIR: ./.ci/scripts
           LINT_CI: true
           SECRETS: ${{ toJSON(secrets) }}
 
@@ -63,6 +64,7 @@ jobs:
       - name: Setup Pipeline
         uses: tahminator/pipeline/actions/setup@52eb2a0451daba94989db6a6fa232e689144aa50 # 1.0.96
         with:
+          GITHUB_SCRIPTS_DIR: ./.ci/scripts
           LINT_CI: true
           SECRETS: ${{ toJSON(secrets) }}
 
@@ -82,6 +84,7 @@ jobs:
       - name: Setup Pipeline
         uses: tahminator/pipeline/actions/setup@52eb2a0451daba94989db6a6fa232e689144aa50 # 1.0.96
         with:
+          GITHUB_SCRIPTS_DIR: ./.ci/scripts
           LINT_CI: true
           SECRETS: ${{ toJSON(secrets) }}
           HEADSCALE_ADDRESS: ${{ secrets.HEADSCALE_ADDRESS }}
@@ -90,4 +93,4 @@ jobs:
           INSTALL_PROTO_DEPENDENCIES: true
 
       - name: Build and deploy gRPC clients
-        run: bun run .github/scripts/src/build-clients --version=${{ github.ref_name }}
+        run: bun run .ci/scripts/src/build-clients --version=${{ github.ref_name }}
