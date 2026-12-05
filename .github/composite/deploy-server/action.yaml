@@ -11,4 +11,4 @@ runs:
   steps:
     - name: Deploy service
       shell: bash
-      run: bun run .github/scripts/src/deploy-server --newTagVersion "${{ inputs.VERSION }}"
+      run: bun run .ci/scripts/src/deploy-server --newTagVersion "${{ inputs.VERSION }}"

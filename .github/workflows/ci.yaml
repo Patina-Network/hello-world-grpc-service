@@ -27,6 +27,7 @@ jobs:
       - name: Setup pipeline
         uses: tahminator/pipeline/actions/setup@52eb2a0451daba94989db6a6fa232e689144aa50 # 1.0.96
         with:
+          GITHUB_SCRIPTS_DIR: ./.ci/scripts
           LINT_CI: true
           SECRETS: ${{ toJSON(secrets) }}
           INSTALL_JUST: true
@@ -53,6 +54,7 @@ jobs:
       - name: Setup Pipeline
         uses: tahminator/pipeline/actions/setup@52eb2a0451daba94989db6a6fa232e689144aa50 # 1.0.96
         with:
+          GITHUB_SCRIPTS_DIR: ./.ci/scripts
           LINT_CI: true
           SECRETS: ${{ toJSON(secrets) }}
           HEADSCALE_ADDRESS: ${{ secrets.HEADSCALE_ADDRESS }}
@@ -64,7 +66,7 @@ jobs:
         run: cargo test
 
       - name: Run script
-        run: bun run .github/scripts/src/build-clients/beta --sha=${{ github.event.pull_request.head.sha }} --prId=${{ github.event.pull_request.number }}
+        run: bun run .ci/scripts/src/build-clients/beta --sha=${{ github.event.pull_request.head.sha }} --prId=${{ github.event.pull_request.number }}
 
   buildUploadServerImageStaging:
     name: Build and upload staging gRPC server (${{ matrix.arch }})
@@ -88,6 +90,7 @@ jobs:
       - name: Setup Pipeline
         uses: tahminator/pipeline/actions/setup@52eb2a0451daba94989db6a6fa232e689144aa50 # 1.0.96
         with:
+          GITHUB_SCRIPTS_DIR: ./.ci/scripts
           LINT_CI: true
           SECRETS: ${{ toJSON(secrets) }}
           HEADSCALE_ADDRESS: ${{ secrets.HEADSCALE_ADDRESS }}
@@ -99,7 +102,7 @@ jobs:
         run: cargo test
 
       - name: Run script
-        run: bun run .github/scripts/src/build-server/staging --sha=${{ github.event.pull_request.head.sha }} --prId=${{ github.event.pull_request.number }} --arch=${{ matrix.arch }}
+        run: bun run .ci/scripts/src/build-server/staging --sha=${{ github.event.pull_request.head.sha }} --prId=${{ github.event.pull_request.number }} --arch=${{ matrix.arch }}
 
   buildUploadServerImage:
     name: Build gRPC server Docker image and deploy to Docker Hub (${{ matrix.arch }})
@@ -125,6 +128,7 @@ jobs:
       - name: Setup pipeline
         uses: tahminator/pipeline/actions/setup@52eb2a0451daba94989db6a6fa232e689144aa50 # 1.0.96
         with:
+          GITHUB_SCRIPTS_DIR: ./.ci/scripts
           LINT_CI: true
           SECRETS: ${{ toJSON(secrets) }}
 
@@ -150,6 +154,7 @@ jobs:
       - name: Setup pipeline
         uses: tahminator/pipeline/actions/setup@52eb2a0451daba94989db6a6fa232e689144aa50 # 1.0.96
         with:
+          GITHUB_SCRIPTS_DIR: ./.ci/scripts
           LINT_CI: true
           SECRETS: ${{ toJSON(secrets) }}
 
